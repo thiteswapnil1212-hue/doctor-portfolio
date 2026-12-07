@@ -3,6 +3,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { TreatmentCard } from "@/components/TreatmentCard";
 import { db } from "@/lib/db";
+import { doctor } from "@/data/doctor";
 
 export function HomeTreatments() {
   const treatments = useLiveQuery(() => db.treatments.toArray(), [], []);
@@ -44,6 +45,49 @@ export function HomeTestimonials() {
         <blockquote className="mt-5 font-display text-xl leading-8 text-ink">“{testimonial.text}”</blockquote>
         <figcaption className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-sm font-semibold text-slate-600">{testimonial.patientName}{testimonial.isSample ? <span className="rounded-full bg-[#F4EEDF] px-2 py-1 text-xs font-semibold text-[#80652E]">Sample</span> : null}</figcaption>
       </figure>)}
+    </div>
+  </>;
+}
+
+export function HomeDoctorProfile() {
+  const profile = useLiveQuery(() => db.profileSettings.get("profile"), [], null);
+  const experienceYears = profile?.experienceYears ?? doctor.experienceYears;
+  const specializations = profile?.specializations ?? doctor.specializations;
+  const about = profile?.about ?? doctor.about;
+  return <>
+    <p className="mt-2 text-sm text-muted">{experienceYears} years of experience</p>
+    <div className="mt-5 flex flex-wrap gap-2">{specializations.map((specialization) => <span key={specialization} className="rounded-full border border-teal/20 bg-white px-3 py-1.5 text-xs font-medium text-teal-dark">{specialization}</span>)}</div>
+    <p className="mt-5 max-w-lg leading-7 text-muted">{about}</p>
+    <p className="mt-2 text-xs text-muted">Profile details are stored locally in this browser for now.</p>
+  </>;
+}
+
+export function HomeAboutCopy() {
+  const profile = useLiveQuery(() => db.profileSettings.get("profile"), [], null);
+  return <p className="mt-4 leading-7 text-muted">{profile?.about ?? doctor.about}</p>;
+}
+
+export function HomeContactInfo() {
+  const profile = useLiveQuery(() => db.profileSettings.get("profile"), [], null);
+  return <>
+    <p className="mt-2 text-sm text-muted">{doctor.clinicAddress} · {profile?.timings ?? doctor.timings}</p>
+    <p className="mt-1 text-sm text-muted">Consultation fee: ₹{profile?.consultationFee ?? doctor.consultationFee}</p>
+    <p className="mt-1 text-sm text-muted">Phone: {profile?.phone ?? doctor.phone}</p>
+    <p className="mt-2 text-xs text-muted">Contact details are stored locally in this browser for now.</p>
+  </>;
+}
+
+export function HomeSocialLinks() {
+  const links = useLiveQuery(() => db.socialSettings.get("socialLinks"), [], null);
+  const socialLinks = [
+    { platform: "YouTube", url: links?.youtube },
+    { platform: "Instagram", url: links?.instagram },
+    { platform: "Facebook", url: links?.facebook },
+  ];
+  return <>
+    <p className="mt-2 text-sm text-muted">Social links are stored locally in this browser for now.</p>
+    <div className="mt-9 grid gap-5 sm:grid-cols-3">
+      {socialLinks.map((social) => <a key={social.platform} href={social.url || "#"} target="_blank" rel="noreferrer" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition hover:border-teal/30"><h3 className="font-display text-xl text-ink">{social.platform}</h3><p className="mt-3 text-sm leading-6 text-muted">Sample link — will be replaced with the doctor's real account.</p></a>)}
     </div>
   </>;
 }
