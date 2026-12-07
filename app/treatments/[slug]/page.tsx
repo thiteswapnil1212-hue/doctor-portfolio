@@ -27,7 +27,7 @@ const details: Record<string, { overview: string; audience: string; steps: strin
   "routine-checkup": {
     overview: "A routine checkup reviews teeth and gums and may include professional cleaning and advice for daily oral care.",
     audience: "Routine visits are useful for people who want to maintain oral health or discuss a concern early.",
-    steps: ["Discuss your health history and concerns.", "Check teeth, gums, and soft tissues.", "Clean teeth if appropriate.", "Review any findings and care options.", "Agree on home care and a follow-up schedule."],
+    steps: ["The dentist will discuss your health history and any concerns with you.", "Check teeth, gums, and soft tissues.", "Clean teeth if appropriate.", "Review any findings and care options.", "Agree on home care and a follow-up schedule."],
     aftercare: ["Follow any personalized brushing or flossing guidance.", "Drink water and keep regular oral care habits.", "Book a follow-up if the dentist recommends one."],
   },
 };
