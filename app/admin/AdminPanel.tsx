@@ -2,7 +2,7 @@
 
 import { useLiveQuery } from "dexie-react-hooks";
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { db, type MediaItem } from "@/lib/db";
+import { db, type DoctorAward, type InnovationContent, type LearningGuideContent, type MediaItem, type PatientTestimonial, type TreatmentContent } from "@/lib/db";
 import { getYouTubeEmbedUrl } from "@/lib/youtube";
 
 // TEMP password for this local-only prototype; change before real use.
@@ -18,11 +18,24 @@ export function AdminPanel() {
   const [videoTitle, setVideoTitle] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
   const [message, setMessage] = useState("");
+  const [testimonialName, setTestimonialName] = useState("");
+  const [testimonialText, setTestimonialText] = useState("");
+  const [awardTitle, setAwardTitle] = useState("");
+  const [awardYear, setAwardYear] = useState("");
+  const [contentMessage, setContentMessage] = useState("");
+  const [innovationTitle, setInnovationTitle] = useState("");
+  const [innovationDescription, setInnovationDescription] = useState("");
   const items = useLiveQuery(() => db.media.orderBy("createdAt").reverse().toArray(), [], []);
+  const testimonials = useLiveQuery(() => db.testimonials.toArray(), [], []);
+  const awards = useLiveQuery(() => db.awards.toArray(), [], []);
+  const treatments = useLiveQuery(() => db.treatments.toArray(), [], []);
+  const learningGuides = useLiveQuery(() => db.learningGuides.toArray(), [], []);
+  const innovations = useLiveQuery(() => db.innovations.toArray(), [], []);
 
   function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (password === TEMP_ADMIN_PASSWORD) {
+      window.sessionStorage.setItem("doctor-admin-authenticated", "true");
       setAuthenticated(true);
       setLoginError("");
     } else setLoginError("Wrong password");
@@ -77,14 +90,94 @@ export function AdminPanel() {
     if (item.type === "video" && message === "Video saved.") setMessage("");
   }
 
+  async function addTestimonial(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    await db.testimonials.add({ patientName: testimonialName.trim(), text: testimonialText.trim() });
+    setTestimonialName("");
+    setTestimonialText("");
+    setContentMessage("Testimonial saved locally.");
+  }
+
+  async function deleteTestimonial(item: PatientTestimonial) {
+    if (item.id !== undefined) await db.testimonials.delete(item.id);
+  }
+
+  async function addAward(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    await db.awards.add({ title: awardTitle.trim(), year: awardYear.trim() });
+    setAwardTitle("");
+    setAwardYear("");
+    setContentMessage("Award saved locally.");
+  }
+
+  async function deleteAward(item: DoctorAward) {
+    if (item.id !== undefined) await db.awards.delete(item.id);
+  }
+
+  async function saveTreatmentVideo(event: FormEvent<HTMLFormElement>, item: TreatmentContent) {
+    event.preventDefault();
+    const value = String(new FormData(event.currentTarget).get("videoUrl") ?? "").trim();
+    if (value && !getYouTubeEmbedUrl(value)) {
+      setContentMessage("Enter a valid YouTube link or leave the field empty.");
+      return;
+    }
+    await db.treatments.update(item.slug, { videoUrl: value });
+    setContentMessage(`${item.title} video link saved locally.`);
+  }
+
+  async function saveGuideVideo(event: FormEvent<HTMLFormElement>, item: LearningGuideContent) {
+    event.preventDefault();
+    const value = String(new FormData(event.currentTarget).get("videoUrl") ?? "").trim();
+    if (value && !getYouTubeEmbedUrl(value)) {
+      setContentMessage("Enter a valid YouTube link or leave the field empty.");
+      return;
+    }
+    await db.learningGuides.update(item.slug, { videoUrl: value });
+    setContentMessage(`${item.title} video link saved locally.`);
+  }
+
+  async function addInnovation(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    await db.innovations.add({ title: innovationTitle.trim(), description: innovationDescription.trim() });
+    setInnovationTitle("");
+    setInnovationDescription("");
+    setContentMessage("Innovation saved locally.");
+  }
+
+  async function deleteInnovation(item: InnovationContent) {
+    if (item.id !== undefined) await db.innovations.delete(item.id);
+  }
+
   if (!authenticated) return <form onSubmit={login} className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8"><h1 className="font-display text-3xl text-ink">Admin login</h1><label htmlFor="admin-password" className="mt-6 block text-sm font-semibold text-ink">Password</label><input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-teal focus:ring-2 focus:ring-teal/20" required />{loginError && <p role="alert" className="mt-3 text-sm font-medium text-red-700">{loginError}</p>}<button className="mt-5 min-h-12 w-full rounded-full bg-teal px-5 text-base font-semibold text-white hover:bg-teal-dark">Log in</button></form>;
 
   return <div className="space-y-8">
+    <a href="/camera" className="inline-flex min-h-12 items-center rounded-full border border-teal/30 bg-white px-6 text-sm font-semibold text-teal hover:border-teal">Open Camera</a>
     <section className="grid min-w-0 gap-6 lg:grid-cols-2">
       <form onSubmit={addPhoto} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-7"><h2 className="font-display text-2xl text-ink">Add Photo</h2><label className="mt-5 block text-sm font-semibold text-ink" htmlFor="photo-file">Photo file</label><input id="photo-file" type="file" accept="image/*" onChange={choosePhoto} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 p-2 text-sm file:mr-3 file:min-h-9 file:rounded-lg file:border-0 file:bg-[#E8F2F0] file:px-3 file:font-semibold file:text-teal" required />{photoPreview && <img src={photoPreview} alt="Selected photo preview" className="mt-4 max-h-64 w-full rounded-xl object-contain" />}<label className="mt-4 block text-sm font-semibold text-ink" htmlFor="photo-title">Title (optional)</label><input id="photo-title" value={photoTitle} onChange={(event) => setPhotoTitle(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-teal" /><button className="mt-5 min-h-12 w-full rounded-full bg-teal px-5 text-base font-semibold text-white hover:bg-teal-dark" disabled={!photo}>Save Photo</button></form>
       <form onSubmit={addVideo} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-7"><h2 className="font-display text-2xl text-ink">Add Video</h2><label className="mt-5 block text-sm font-semibold text-ink" htmlFor="video-title">Title</label><input id="video-title" value={videoTitle} onChange={(event) => setVideoTitle(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-teal" required /><label className="mt-4 block text-sm font-semibold text-ink" htmlFor="video-url">YouTube link</label><input id="video-url" type="url" inputMode="url" value={videoUrl} onChange={(event) => setVideoUrl(event.target.value)} placeholder="https://www.youtube.com/watch?v=..." className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-teal" required /><button className="mt-5 min-h-12 w-full rounded-full bg-teal px-5 text-base font-semibold text-white hover:bg-teal-dark">Save Video</button></form>
     </section>
     {message && <p role="status" className="text-sm font-medium text-teal-dark">{message}</p>}
     <section><h2 className="font-display text-2xl text-ink">Existing media</h2>{items.length === 0 ? <p className="mt-3 text-slate-500">No media added yet.</p> : <ul className="mt-4 space-y-3">{items.map((item) => <li key={item.id} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between"><div className="min-w-0"><p className="break-words font-semibold text-ink">{item.title}</p><p className="mt-1 text-sm text-slate-500">{item.type === "photo" ? "Photo" : "Video"}</p></div><button onClick={() => deleteItem(item)} className="min-h-12 shrink-0 rounded-full border border-red-200 px-5 text-sm font-semibold text-red-700 hover:bg-red-50">Delete</button></li>)}</ul>}</section>
+    <p className="text-sm leading-6 text-slate-500">Testimonials and awards are stored in this browser on this device only.</p>
+    {contentMessage && <p role="status" className="text-sm font-medium text-teal-dark">{contentMessage}</p>}
+    <section className="grid min-w-0 gap-6 lg:grid-cols-2">
+      <div className="min-w-0 space-y-5">
+        <form onSubmit={addTestimonial} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-7"><h2 className="font-display text-2xl text-ink">Add Testimonial</h2><label htmlFor="testimonial-name" className="mt-5 block text-sm font-semibold text-ink">Patient name</label><input id="testimonial-name" value={testimonialName} onChange={(event) => setTestimonialName(event.target.value)} required className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-teal" /><label htmlFor="testimonial-text" className="mt-4 block text-sm font-semibold text-ink">Testimonial</label><textarea id="testimonial-text" value={testimonialText} onChange={(event) => setTestimonialText(event.target.value)} required rows={4} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-base outline-none focus:border-teal" /><button className="mt-5 min-h-12 w-full rounded-full bg-teal px-5 text-base font-semibold text-white hover:bg-teal-dark">Save Testimonial</button></form>
+        <section><h3 className="font-display text-xl text-ink">Existing Testimonials</h3><ul className="mt-3 space-y-3">{testimonials.map((item) => <li key={item.id} className="flex min-w-0 items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4"><div className="min-w-0"><p className="break-words font-semibold text-ink">{item.patientName}{item.isSample ? " (sample)" : ""}</p><p className="mt-1 break-words text-sm leading-6 text-muted">{item.text}</p></div><button onClick={() => deleteTestimonial(item)} className="min-h-12 shrink-0 rounded-full border border-red-200 px-4 text-sm font-semibold text-red-700 hover:bg-red-50">Delete</button></li>)}</ul></section>
+      </div>
+      <div className="min-w-0 space-y-5">
+        <form onSubmit={addAward} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-7"><h2 className="font-display text-2xl text-ink">Add Award</h2><label htmlFor="award-title" className="mt-5 block text-sm font-semibold text-ink">Title</label><input id="award-title" value={awardTitle} onChange={(event) => setAwardTitle(event.target.value)} required className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-teal" /><label htmlFor="award-year" className="mt-4 block text-sm font-semibold text-ink">Year</label><input id="award-year" inputMode="numeric" value={awardYear} onChange={(event) => setAwardYear(event.target.value)} required className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-teal" /><button className="mt-5 min-h-12 w-full rounded-full bg-teal px-5 text-base font-semibold text-white hover:bg-teal-dark">Save Award</button></form>
+        <section><h3 className="font-display text-xl text-ink">Existing Awards</h3><ul className="mt-3 space-y-3">{awards.map((item) => <li key={item.id} className="flex min-w-0 items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4"><div className="min-w-0"><p className="break-words font-semibold text-ink">{item.title}{item.isSample ? " (sample)" : ""}</p><p className="mt-1 text-sm text-muted">{item.year || "Year not set"}</p></div><button onClick={() => deleteAward(item)} className="min-h-12 shrink-0 rounded-full border border-red-200 px-4 text-sm font-semibold text-red-700 hover:bg-red-50">Delete</button></li>)}</ul></section>
+      </div>
+    </section>
+    <p className="text-sm leading-6 text-slate-500">Treatments, learning guides, and innovations are stored in this browser on this device only.</p>
+    <section className="space-y-8">
+      <section><h2 className="font-display text-2xl text-ink">Treatment video links</h2><div className="mt-4 grid min-w-0 gap-4 sm:grid-cols-2">{treatments.map((item) => <form key={item.slug} onSubmit={(event) => saveTreatmentVideo(event, item)} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><h3 className="font-display text-lg text-ink">{item.title}</h3><label htmlFor={`treatment-video-${item.slug}`} className="mt-4 block text-sm font-semibold text-ink">YouTube video link</label><input id={`treatment-video-${item.slug}`} name="videoUrl" type="url" defaultValue={item.videoUrl} placeholder="Leave empty for no video" className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-teal" /><button className="mt-4 min-h-12 w-full rounded-full bg-teal px-5 text-sm font-semibold text-white hover:bg-teal-dark">Save video link</button></form>)}</div></section>
+      <section><h2 className="font-display text-2xl text-ink">Learning guide video links</h2><div className="mt-4 grid min-w-0 gap-4 sm:grid-cols-2">{learningGuides.map((item) => <form key={item.slug} onSubmit={(event) => saveGuideVideo(event, item)} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><h3 className="font-display text-lg text-ink">{item.title}</h3><label htmlFor={`guide-video-${item.slug}`} className="mt-4 block text-sm font-semibold text-ink">YouTube video link</label><input id={`guide-video-${item.slug}`} name="videoUrl" type="url" defaultValue={item.videoUrl} placeholder="Leave empty for no video" className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-teal" /><button className="mt-4 min-h-12 w-full rounded-full bg-teal px-5 text-sm font-semibold text-white hover:bg-teal-dark">Save video link</button></form>)}</div></section>
+      <section className="grid min-w-0 gap-6 lg:grid-cols-2">
+        <form onSubmit={addInnovation} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-7"><h2 className="font-display text-2xl text-ink">Add Innovation</h2><label htmlFor="innovation-title" className="mt-5 block text-sm font-semibold text-ink">Title</label><input id="innovation-title" value={innovationTitle} onChange={(event) => setInnovationTitle(event.target.value)} required className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-teal" /><label htmlFor="innovation-description" className="mt-4 block text-sm font-semibold text-ink">Description</label><textarea id="innovation-description" value={innovationDescription} onChange={(event) => setInnovationDescription(event.target.value)} required rows={4} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-base outline-none focus:border-teal" /><button className="mt-5 min-h-12 w-full rounded-full bg-teal px-5 text-base font-semibold text-white hover:bg-teal-dark">Save Innovation</button></form>
+        <div><h2 className="font-display text-2xl text-ink">Existing Innovations</h2><ul className="mt-4 space-y-3">{innovations.map((item) => <li key={item.id} className="flex min-w-0 items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4"><div className="min-w-0"><p className="break-words font-semibold text-ink">{item.title}</p><p className="mt-1 break-words text-sm leading-6 text-muted">{item.description}</p></div><button onClick={() => deleteInnovation(item)} className="min-h-12 shrink-0 rounded-full border border-red-200 px-4 text-sm font-semibold text-red-700 hover:bg-red-50">Delete</button></li>)}</ul></div>
+      </section>
+    </section>
   </div>;
 }
