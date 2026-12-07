@@ -5,7 +5,6 @@ const navItems = [
   { label: "Treatments", href: "/treatments" },
   { label: "Learning Centre", href: "/learning-centre" },
   { label: "Media", href: "/media" },
-  { label: "Camera", href: "/camera" },
   { label: "Records", href: "/records" },
 ];
 
