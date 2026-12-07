@@ -1,7 +1,7 @@
 import { DoctorCard } from "@/components/DoctorCard";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { HomeAboutCopy, HomeAwards, HomeContactInfo, HomeDoctorProfile, HomeInnovations, HomeSocialLinks, HomeTestimonials, HomeTreatments } from "./HomeLocalContent";
+import { HomeAboutCopy, HomeAwards, HomeContactInfo, HomeDoctorProfile, HomeExperience, HomeInnovations, HomeSocialLinks, HomeTestimonials, HomeTreatments } from "./HomeLocalContent";
 import { doctor } from "@/data/doctor";
 
 function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
@@ -37,7 +37,7 @@ export default function Home() {
             <div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">About the doctor</p><h2 className="mt-3 font-display text-3xl leading-tight text-ink sm:text-4xl">Care built around clarity and comfort.</h2><HomeAboutCopy /></div>
             <div className="mt-8 grid grid-cols-2 gap-4">
               <div className="rounded-2xl bg-[#F7FAF9] p-5"><p className="text-xs uppercase tracking-wider text-muted">Qualifications</p><p className="mt-2 font-semibold text-ink">{doctor.qualifications}</p></div>
-              <div className="rounded-2xl bg-[#F7FAF9] p-5"><p className="text-xs uppercase tracking-wider text-muted">Experience</p><p className="mt-2 font-semibold text-ink">{doctor.experienceYears} years</p></div>
+              <div className="rounded-2xl bg-[#F7FAF9] p-5"><p className="text-xs uppercase tracking-wider text-muted">Experience</p><HomeExperience /></div>
             </div>
           </div>
         </section>
