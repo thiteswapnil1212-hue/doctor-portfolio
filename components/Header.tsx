@@ -23,10 +23,6 @@ export function Header({ brandName = doctor.name }: { brandName?: string } = {})
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
-          <a href={`tel:${doctor.phone.replaceAll(" ", "")}`} className="hidden text-sm font-medium text-slate-700 lg:inline">{doctor.phone}</a>
-          <a href={`tel:${doctor.phone.replaceAll(" ", "")}`} className="rounded-full bg-teal px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-dark">Appointment</a>
-        </div>
       </div>
     </header>
   );

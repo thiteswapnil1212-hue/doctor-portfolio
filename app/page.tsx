@@ -28,10 +28,6 @@ export default function Home() {
               <p className="mt-2 text-sm text-muted">{doctor.experienceYears} years of experience</p>
               <div className="mt-5 flex flex-wrap gap-2">{doctor.specializations.map((specialization) => <span key={specialization} className="rounded-full border border-teal/20 bg-white px-3 py-1.5 text-xs font-medium text-teal-dark">{specialization}</span>)}</div>
               <p className="mt-5 max-w-lg leading-7 text-muted">{doctor.about}</p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href="#clinic" className="rounded-full border border-teal/25 bg-white px-5 py-2.5 text-sm font-semibold text-teal transition hover:border-teal">Book appointment</a>
-                <a href={`tel:${doctor.phone.replaceAll(" ", "")}`} className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-teal">Call {doctor.phone}</a>
-              </div>
             </div>
             <DoctorCard className="min-h-[300px] sm:min-h-[430px]" />
           </div>
@@ -112,11 +108,6 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
             <div className="flex flex-col gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">Contact</p><h2 className="mt-2 font-display text-2xl text-ink">{doctor.clinicName}</h2><p className="mt-2 text-sm text-muted">{doctor.clinicAddress} · {doctor.timings}</p><p className="mt-1 text-sm text-muted">Consultation fee: ₹{doctor.consultationFee}</p></div>
-              <div className="flex flex-wrap gap-3">
-                <a href={`tel:${doctor.phone.replaceAll(" ", "")}`} className="rounded-full border border-teal/25 bg-white px-5 py-2.5 text-sm font-semibold text-teal hover:border-teal">Call {doctor.phone}</a>
-                <a href={`https://wa.me/${doctor.whatsapp}`} className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:border-teal">WhatsApp</a>
-                <a href={`https://maps.google.com/?q=${encodeURIComponent(doctor.clinicAddress)}`} className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:border-teal">Map and directions</a>
-              </div>
             </div>
           </div>
         </section>

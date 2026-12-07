@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { doctor, treatments } from "@/data/doctor";
+import { treatments } from "@/data/doctor";
 
 type TreatmentPageProps = { params: Promise<{ slug: string }> };
 
@@ -66,7 +66,6 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
             <p className="mt-4 max-w-2xl text-lg leading-7 text-muted">{treatment.short}</p>
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <p className="text-sm text-slate-600">Typical duration: <span className="font-semibold text-ink">{treatment.duration}</span></p>
-              <a href={`tel:${doctor.phone.replaceAll(" ", "")}`} className="rounded-full bg-teal px-6 py-3 text-sm font-semibold text-white hover:bg-teal-dark">Book Appointment</a>
             </div>
           </div>
         </section>

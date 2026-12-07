@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { doctor, learningGuides } from "@/data/doctor";
+import { learningGuides } from "@/data/doctor";
 
 type GuidePageProps = { params: Promise<{ slug: string }> };
 
@@ -36,7 +36,6 @@ export default async function LearningGuidePage({ params }: GuidePageProps) {
             <p className="mt-7 text-xs font-semibold uppercase tracking-[0.2em] text-teal">{guide.category}</p>
             <h1 className="mt-3 max-w-3xl font-display text-4xl text-teal-dark sm:text-5xl">{guide.title}</h1>
             <p className="mt-4 max-w-2xl text-lg leading-7 text-muted">{guide.summary}</p>
-            <a href={`tel:${doctor.phone.replaceAll(" ", "")}`} className="mt-7 inline-flex rounded-full bg-teal px-6 py-3 text-sm font-semibold text-white hover:bg-teal-dark">Book Appointment</a>
           </div>
         </section>
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
