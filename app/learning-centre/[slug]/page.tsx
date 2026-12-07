@@ -2,24 +2,9 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { learningGuides } from "@/data/doctor";
+import { LearningGuideVideo } from "../LearningGuideVideo";
 
 type GuidePageProps = { params: Promise<{ slug: string }> };
-
-function YouTubeEmbed({ url }: { url: string }) {
-  let videoId: string | null = null;
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname === "youtu.be") videoId = parsed.pathname.split("/").filter(Boolean)[0] ?? null;
-    if (["youtube.com", "www.youtube.com", "m.youtube.com"].includes(parsed.hostname)) {
-      videoId = parsed.searchParams.get("v") ?? parsed.pathname.match(/\/embed\/([^/?]+)/)?.[1] ?? null;
-    }
-  } catch {
-    videoId = null;
-  }
-
-  if (!videoId) return <div className="flex aspect-video items-center justify-center rounded-2xl bg-[#F1F5F4] p-6 text-center text-sm text-slate-600">Video link unavailable</div>;
-  return <div className="aspect-video w-full overflow-hidden rounded-2xl bg-slate-100"><iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`} title="Dental care guide video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div>;
-}
 
 export default async function LearningGuidePage({ params }: GuidePageProps) {
   const { slug } = await params;
@@ -39,7 +24,7 @@ export default async function LearningGuidePage({ params }: GuidePageProps) {
           </div>
         </section>
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
-          <aside className="min-w-0"><h2 className="mb-4 font-display text-2xl text-ink">Video</h2>{guide.videoUrl ? <YouTubeEmbed url={guide.videoUrl} /> : <div className="flex aspect-video w-full items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#F7FAF9] p-6 text-center text-sm text-slate-500">Learning video — coming soon</div>}</aside>
+          <LearningGuideVideo slug={slug} />
           <section>
             <h2 className="font-display text-2xl text-ink">Guide steps</h2>
             <ol className="mt-5 space-y-3">{guide.steps.map((step, index) => <li key={step} className="flex min-w-0 gap-4 rounded-2xl border border-slate-200 p-4"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E8F2F0] text-sm font-semibold text-teal">{index + 1}</span><span className="min-w-0 pt-1 leading-6 text-slate-600">{step}</span></li>)}</ol>
