@@ -1,16 +1,17 @@
+import Image from "next/image";
+import { doctor } from "@/data/doctor";
+
 type DoctorCardProps = {
   className?: string;
-  label?: string;
 };
 
-export function DoctorCard({ className = "", label = "Doctor Photo" }: DoctorCardProps) {
+export function DoctorCard({ className = "" }: DoctorCardProps) {
   return (
-    <div
-      role="img"
-      aria-label={label}
-      className={`photo-placeholder flex min-h-[260px] items-center justify-center rounded-2xl border border-slate-200 bg-[#F1F5F4] text-sm font-medium tracking-wide text-slate-500 sm:min-h-[360px] ${className}`}
-    >
-      <span>{label}</span>
-    </div>
+    <figure className={className}>
+      <div className={`relative min-h-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-[#E8F2F0] sm:min-h-[360px] ${className}`}>
+        <Image src={doctor.doctorPhoto} alt={`Portrait illustration of ${doctor.name}`} fill priority sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px" className="object-cover" />
+      </div>
+      <figcaption className="mt-2 text-center text-xs text-slate-500">Sample photo — will be replaced with the doctor's real photo</figcaption>
+    </figure>
   );
 }
