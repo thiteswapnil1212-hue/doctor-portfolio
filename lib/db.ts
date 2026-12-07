@@ -1,5 +1,5 @@
 import Dexie, { type Table } from "dexie";
-import { doctor, innovations, learningGuides, treatments } from "../data/doctor";
+import { doctor, innovations, learningGuides, socialLinks, treatments } from "../data/doctor";
 
 export type MediaType = "photo" | "video";
 
@@ -39,6 +39,25 @@ export type TreatmentContent = (typeof treatments)[number];
 export type LearningGuideContent = (typeof learningGuides)[number];
 export type InnovationContent = { id?: number; title: string; description: string };
 
+export type EditableDoctorProfile = {
+  id: "profile";
+  doctorPhoto: string;
+  about: string;
+  experienceYears: number;
+  specializations: string[];
+  phone: string;
+  whatsapp: string;
+  timings: string;
+  consultationFee: number;
+};
+
+export type EditableSocialLinks = {
+  id: "socialLinks";
+  youtube: string;
+  instagram: string;
+  facebook: string;
+};
+
 class DoctorDatabase extends Dexie {
   media!: Table<MediaItem, number>;
   records!: Table<PatientRecord, number>;
@@ -47,6 +66,8 @@ class DoctorDatabase extends Dexie {
   treatments!: Table<TreatmentContent, string>;
   learningGuides!: Table<LearningGuideContent, string>;
   innovations!: Table<InnovationContent, number>;
+  profileSettings!: Table<EditableDoctorProfile, string>;
+  socialSettings!: Table<EditableSocialLinks, string>;
 
   constructor() {
     super("doctorDB");
@@ -91,6 +112,39 @@ class DoctorDatabase extends Dexie {
         if (await treatmentTable.count() === 0) await treatmentTable.bulkAdd(treatments);
         if (await guideTable.count() === 0) await guideTable.bulkAdd(learningGuides);
         if (await innovationTable.count() === 0) await innovationTable.bulkAdd(innovations);
+      });
+    this.version(5)
+      .stores({
+        media: "++id, type, createdAt",
+        records: "++id, date",
+        testimonials: "++id",
+        awards: "++id",
+        treatments: "slug",
+        learningGuides: "slug",
+        innovations: "++id",
+        profileSettings: "id",
+        socialSettings: "id",
+      })
+      .upgrade(async (transaction) => {
+        const profileSettings = transaction.table("profileSettings");
+        const socialSettings = transaction.table("socialSettings");
+        if (!await profileSettings.get("profile")) {
+          await profileSettings.add({
+            id: "profile",
+            doctorPhoto: doctor.doctorPhoto,
+            about: doctor.about,
+            experienceYears: doctor.experienceYears,
+            specializations: doctor.specializations,
+            phone: doctor.phone,
+            whatsapp: doctor.whatsapp,
+            timings: doctor.timings,
+            consultationFee: doctor.consultationFee,
+          });
+        }
+        if (!await socialSettings.get("socialLinks")) {
+          const links = Object.fromEntries(socialLinks.map(({ platform, url }) => [platform.toLowerCase(), url]));
+          await socialSettings.add({ id: "socialLinks", youtube: links.youtube, instagram: links.instagram, facebook: links.facebook });
+        }
       });
   }
 }
