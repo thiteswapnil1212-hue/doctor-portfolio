@@ -1,8 +1,8 @@
 import { DoctorCard } from "@/components/DoctorCard";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { HomeAwards, HomeInnovations, HomeTestimonials, HomeTreatments } from "./HomeLocalContent";
-import { doctor, socialLinks } from "@/data/doctor";
+import { HomeAboutCopy, HomeAwards, HomeContactInfo, HomeDoctorProfile, HomeInnovations, HomeSocialLinks, HomeTestimonials, HomeTreatments } from "./HomeLocalContent";
+import { doctor } from "@/data/doctor";
 
 function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
   return (
@@ -25,9 +25,7 @@ export default function Home() {
               <p className="text-sm font-semibold tracking-wide text-teal">Dentist · {doctor.qualifications}</p>
               <h1 className="mt-5 max-w-xl font-display text-4xl leading-[1.12] text-teal-dark sm:text-5xl lg:text-[3.6rem]">{doctor.name}</h1>
               <p className="mt-4 text-lg font-medium text-ink">{doctor.qualifications}</p>
-              <p className="mt-2 text-sm text-muted">{doctor.experienceYears} years of experience</p>
-              <div className="mt-5 flex flex-wrap gap-2">{doctor.specializations.map((specialization) => <span key={specialization} className="rounded-full border border-teal/20 bg-white px-3 py-1.5 text-xs font-medium text-teal-dark">{specialization}</span>)}</div>
-              <p className="mt-5 max-w-lg leading-7 text-muted">{doctor.about}</p>
+              <HomeDoctorProfile />
             </div>
             <DoctorCard className="min-h-[300px] sm:min-h-[430px]" />
           </div>
@@ -36,7 +34,7 @@ export default function Home() {
         <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-10">
           <DoctorCard className="order-2 min-h-[280px] lg:order-1" />
           <div className="order-1 lg:order-2">
-            <SectionHeading eyebrow="About the doctor" title="Care built around clarity and comfort." description={doctor.about} />
+            <div className="max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">About the doctor</p><h2 className="mt-3 font-display text-3xl leading-tight text-ink sm:text-4xl">Care built around clarity and comfort.</h2><HomeAboutCopy /></div>
             <div className="mt-8 grid grid-cols-2 gap-4">
               <div className="rounded-2xl bg-[#F7FAF9] p-5"><p className="text-xs uppercase tracking-wider text-muted">Qualifications</p><p className="mt-2 font-semibold text-ink">{doctor.qualifications}</p></div>
               <div className="rounded-2xl bg-[#F7FAF9] p-5"><p className="text-xs uppercase tracking-wider text-muted">Experience</p><p className="mt-2 font-semibold text-ink">{doctor.experienceYears} years</p></div>
@@ -69,14 +67,7 @@ export default function Home() {
         <section className="bg-[#F7FAF9]">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
             <SectionHeading eyebrow="Stay connected" title="Follow" />
-            <div className="mt-9 grid gap-5 sm:grid-cols-3">
-              {socialLinks.map((social) => (
-                <a key={social.platform} href={social.url} target="_blank" rel="noreferrer" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition hover:border-teal/30">
-                  <h3 className="font-display text-xl text-ink">{social.platform}</h3>
-                  <p className="mt-3 text-sm leading-6 text-muted">Sample link — will be replaced with the doctor's real account.</p>
-                </a>
-              ))}
-            </div>
+            <HomeSocialLinks />
           </div>
         </section>
 
@@ -88,7 +79,7 @@ export default function Home() {
         <section id="clinic" className="bg-[#F7FAF9]">
           <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
             <div className="flex flex-col gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
-              <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">Contact</p><h2 className="mt-2 font-display text-2xl text-ink">{doctor.clinicName}</h2><p className="mt-2 text-sm text-muted">{doctor.clinicAddress} · {doctor.timings}</p><p className="mt-1 text-sm text-muted">Consultation fee: ₹{doctor.consultationFee}</p></div>
+              <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">Contact</p><h2 className="mt-2 font-display text-2xl text-ink">{doctor.clinicName}</h2><HomeContactInfo /></div>
             </div>
           </div>
         </section>
