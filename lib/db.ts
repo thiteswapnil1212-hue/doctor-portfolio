@@ -1,4 +1,5 @@
 import Dexie, { type Table } from "dexie";
+import { doctor, innovations, learningGuides, treatments } from "../data/doctor";
 
 export type MediaType = "photo" | "video";
 
@@ -20,9 +21,32 @@ export type PatientRecord = {
   isSample?: boolean;
 };
 
+export type PatientTestimonial = {
+  id?: number;
+  patientName: string;
+  text: string;
+  isSample?: boolean;
+};
+
+export type DoctorAward = {
+  id?: number;
+  title: string;
+  year: string;
+  isSample?: boolean;
+};
+
+export type TreatmentContent = (typeof treatments)[number];
+export type LearningGuideContent = (typeof learningGuides)[number];
+export type InnovationContent = { id?: number; title: string; description: string };
+
 class DoctorDatabase extends Dexie {
   media!: Table<MediaItem, number>;
   records!: Table<PatientRecord, number>;
+  testimonials!: Table<PatientTestimonial, number>;
+  awards!: Table<DoctorAward, number>;
+  treatments!: Table<TreatmentContent, string>;
+  learningGuides!: Table<LearningGuideContent, string>;
+  innovations!: Table<InnovationContent, number>;
 
   constructor() {
     super("doctorDB");
@@ -37,6 +61,36 @@ class DoctorDatabase extends Dexie {
             { patientName: "Sample Patient Two", treatment: "Braces Consultation", date: "2026-02-02", notes: "Sample record only — replace with real patient information.", isSample: true },
           ]);
         }
+      });
+    this.version(3)
+      .stores({ media: "++id, type, createdAt", records: "++id, date", testimonials: "++id", awards: "++id" })
+      .upgrade(async (transaction) => {
+        const testimonials = transaction.table("testimonials");
+        const awards = transaction.table("awards");
+        if (await testimonials.count() === 0) {
+          await testimonials.bulkAdd(doctor.testimonials.map((item) => ({ patientName: item.name, text: item.text, isSample: true })));
+        }
+        if (await awards.count() === 0) {
+          await awards.bulkAdd(doctor.awards.map((title) => ({ title, year: "", isSample: true })));
+        }
+      });
+    this.version(4)
+      .stores({
+        media: "++id, type, createdAt",
+        records: "++id, date",
+        testimonials: "++id",
+        awards: "++id",
+        treatments: "slug",
+        learningGuides: "slug",
+        innovations: "++id",
+      })
+      .upgrade(async (transaction) => {
+        const treatmentTable = transaction.table("treatments");
+        const guideTable = transaction.table("learningGuides");
+        const innovationTable = transaction.table("innovations");
+        if (await treatmentTable.count() === 0) await treatmentTable.bulkAdd(treatments);
+        if (await guideTable.count() === 0) await guideTable.bulkAdd(learningGuides);
+        if (await innovationTable.count() === 0) await innovationTable.bulkAdd(innovations);
       });
   }
 }
