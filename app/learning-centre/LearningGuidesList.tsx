@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
+import { learningGuides as defaultGuides } from "@/data/doctor";
 
 export function LearningGuidesList() {
-  const guides = useLiveQuery(() => db.learningGuides.toArray(), [], []);
+  const savedGuides = useLiveQuery(() => db.learningGuides.toArray(), [], []);
+  const savedBySlug = new Map(savedGuides.map((item) => [item.slug, item]));
+  const guides = [...defaultGuides.map((item) => savedBySlug.get(item.slug) ?? item), ...savedGuides.filter((item) => !defaultGuides.some((fallback) => fallback.slug === item.slug))];
   const categories = [...new Set(guides.map((guide) => guide.category))];
   return <>
     <p className="mb-6 text-sm text-muted">Local storage only for now.</p>
