@@ -1,8 +1,8 @@
 import { DoctorCard } from "@/components/DoctorCard";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { TreatmentCard } from "@/components/TreatmentCard";
-import { doctor, innovations, socialLinks, treatments } from "@/data/doctor";
+import { HomeAwards, HomeInnovations, HomeTestimonials, HomeTreatments } from "./HomeLocalContent";
+import { doctor, socialLinks } from "@/data/doctor";
 
 function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
   return (
@@ -47,9 +47,7 @@ export default function Home() {
         <section className="bg-[#F7FAF9]">
           <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:px-10">
             <SectionHeading eyebrow="Professional recognition" title="Awards and achievements" />
-            <ul className="mt-7 grid gap-4 sm:grid-cols-2">
-              {doctor.awards.map((award) => <li key={award} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-6 text-slate-600 shadow-soft"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold" />{award}</li>)}
-            </ul>
+            <HomeAwards />
           </div>
         </section>
 
@@ -59,22 +57,13 @@ export default function Home() {
               <SectionHeading eyebrow="Our treatments" title="Care for every stage of your smile." description="Explore the services available at the clinic." />
               <a href="/treatments" className="shrink-0 text-sm font-semibold text-teal hover:text-teal-dark">View all treatments <span aria-hidden="true">→</span></a>
             </div>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {treatments.map((treatment) => <TreatmentCard key={treatment.slug} {...treatment} />)}
-            </div>
+            <HomeTreatments />
           </div>
         </section>
 
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
           <SectionHeading eyebrow="Modern dental care" title="Innovation" />
-          <div className="mt-9 grid gap-5 md:grid-cols-3">
-            {innovations.map((item) => (
-              <article key={item.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
-                <h3 className="font-display text-xl text-ink">{item.title}</h3>
-                <p className="mt-3 leading-6 text-muted">{item.description}</p>
-              </article>
-            ))}
-          </div>
+          <HomeInnovations />
         </section>
 
         <section className="bg-[#F7FAF9]">
@@ -92,16 +81,8 @@ export default function Home() {
         </section>
 
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-          <SectionHeading eyebrow="Patient experiences" title="A little reassurance goes a long way." description="Shared feedback from patients. Names and details shown here are sample content." />
-          <div className="mt-9 grid gap-5 md:grid-cols-2">
-            {doctor.testimonials.map((testimonial, index) => (
-              <figure key={`${testimonial.name}-${index}`} className="rounded-2xl border border-slate-200 bg-white p-7 shadow-soft">
-                <div className="flex gap-1 text-gold" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, i) => <span key={i} aria-hidden="true">★</span>)}</div>
-                <blockquote className="mt-5 font-display text-xl leading-8 text-ink">“{testimonial.text}”</blockquote>
-                <figcaption className="mt-6 border-t border-slate-100 pt-4 text-sm font-semibold text-slate-600">{testimonial.name}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <SectionHeading eyebrow="Patient experiences" title="A little reassurance goes a long way." description="Shared feedback from patients." />
+          <HomeTestimonials />
         </section>
 
         <section id="clinic" className="bg-[#F7FAF9]">
