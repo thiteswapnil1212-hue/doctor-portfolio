@@ -39,12 +39,12 @@ export default async function LearningGuidePage({ params }: GuidePageProps) {
             <a href={`tel:${doctor.phone.replaceAll(" ", "")}`} className="mt-7 inline-flex rounded-full bg-teal px-6 py-3 text-sm font-semibold text-white hover:bg-teal-dark">Book Appointment</a>
           </div>
         </section>
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_.8fr] lg:px-10">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
+          <aside className="min-w-0"><h2 className="mb-4 font-display text-2xl text-ink">Video</h2>{guide.videoUrl ? <YouTubeEmbed url={guide.videoUrl} /> : <div className="flex aspect-video w-full items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#F7FAF9] p-6 text-center text-sm text-slate-500">Learning video — coming soon</div>}</aside>
           <section>
             <h2 className="font-display text-2xl text-ink">Guide steps</h2>
             <ol className="mt-5 space-y-3">{guide.steps.map((step, index) => <li key={step} className="flex min-w-0 gap-4 rounded-2xl border border-slate-200 p-4"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E8F2F0] text-sm font-semibold text-teal">{index + 1}</span><span className="min-w-0 pt-1 leading-6 text-slate-600">{step}</span></li>)}</ol>
           </section>
-          <aside className="min-w-0"><h2 className="mb-4 font-display text-2xl text-ink">Video</h2>{guide.videoUrl ? <YouTubeEmbed url={guide.videoUrl} /> : <div className="flex aspect-video w-full items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#F7FAF9] p-6 text-center text-sm text-slate-500">Video — coming soon</div>}</aside>
         </div>
       </main>
       <Footer />
