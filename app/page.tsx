@@ -64,20 +64,20 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+        <section className="mx-auto max-w-7xl px-5 pt-16 pb-8 sm:px-8 sm:pt-20 sm:pb-10 lg:px-10">
           <SectionHeading eyebrow="Modern dental care" title="Innovation" />
           <HomeInnovations />
         </section>
 
         <section className="bg-[#F7FAF9]">
-          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+          <div className="mx-auto max-w-7xl px-5 pt-8 pb-16 sm:px-8 sm:pt-10 sm:pb-20 lg:px-10">
             <SectionHeading eyebrow="Stay connected" title="Follow" />
             <HomeSocialLinks />
           </div>
         </section>
 
         <section className="bg-[#F7FAF9]">
-          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+          <div className="mx-auto max-w-7xl px-5 pt-16 pb-8 sm:px-8 sm:pt-20 sm:pb-10 lg:px-10">
             <SectionHeading eyebrow="Patient experiences" title="A little reassurance goes a long way." description="Shared feedback from patients." />
             <HomeTestimonials />
           </div>
