@@ -1,13 +1,15 @@
 "use client";
 
 import { useLiveQuery } from "dexie-react-hooks";
-import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { db, type DoctorAward, type EditableDoctorProfile, type EditableSocialLinks, type InnovationContent, type LearningGuideContent, type MediaItem, type PatientTestimonial, type TreatmentContent } from "@/lib/db";
 import { getYouTubeEmbedUrl } from "@/lib/youtube";
 import { doctor, innovations as defaultInnovations, learningGuides as defaultLearningGuides, socialLinks as defaultSocialLinks, treatments as defaultTreatments } from "@/data/doctor";
 
 // TEMP password for this local-only prototype; change before real use.
 const TEMP_ADMIN_PASSWORD = "admin123";
+const ADMIN_LOGIN_KEY = "doctor-admin-logged-in";
+const CAMERA_SESSION_KEY = "doctor-admin-authenticated";
 const defaultProfile: EditableDoctorProfile = { id: "profile", doctorPhoto: doctor.doctorPhoto, about: doctor.about, experienceYears: doctor.experienceYears, specializations: doctor.specializations, phone: doctor.phone, whatsapp: doctor.whatsapp, timings: doctor.timings, consultationFee: doctor.consultationFee };
 const defaultSocialSettings: EditableSocialLinks = { id: "socialLinks", youtube: defaultSocialLinks.find((item) => item.platform === "YouTube")?.url ?? "", instagram: defaultSocialLinks.find((item) => item.platform === "Instagram")?.url ?? "", facebook: defaultSocialLinks.find((item) => item.platform === "Facebook")?.url ?? "" };
 
@@ -47,6 +49,7 @@ function YouTubePreview({ url, title }: { url: string; title: string }) {
 
 export function AdminPanel() {
   const [authenticated, setAuthenticated] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
   const [photo, setPhoto] = useState<File | null>(null);
@@ -90,13 +93,29 @@ export function AdminPanel() {
   const editableProfile = profileSettings ?? defaultProfile;
   const editableSocials = socialSettings ?? defaultSocialSettings;
 
+  useEffect(() => {
+    const isLoggedIn = window.localStorage.getItem(ADMIN_LOGIN_KEY) === "yes";
+    if (isLoggedIn) window.sessionStorage.setItem(CAMERA_SESSION_KEY, "true");
+    setAuthenticated(isLoggedIn);
+    setAuthChecked(true);
+  }, []);
+
   function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (password === TEMP_ADMIN_PASSWORD) {
-      window.sessionStorage.setItem("doctor-admin-authenticated", "true");
+      window.localStorage.setItem(ADMIN_LOGIN_KEY, "yes");
+      window.sessionStorage.setItem(CAMERA_SESSION_KEY, "true");
       setAuthenticated(true);
       setLoginError("");
     } else setLoginError("Wrong password");
+  }
+
+  function logout() {
+    window.localStorage.removeItem(ADMIN_LOGIN_KEY);
+    window.sessionStorage.removeItem(CAMERA_SESSION_KEY);
+    setAuthenticated(false);
+    setPassword("");
+    setLoginError("");
   }
 
   function choosePhoto(event: ChangeEvent<HTMLInputElement>) {
@@ -357,9 +376,11 @@ export function AdminPanel() {
     setSettingsMessage("Saved — social links updated.");
   }
 
+  if (!authChecked) return null;
   if (!authenticated) return <form onSubmit={login} className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8"><h1 className="font-display text-3xl text-ink">Admin login</h1><label htmlFor="admin-password" className="mt-6 block text-sm font-semibold text-ink">Password</label><input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-teal focus:ring-2 focus:ring-teal/20" required />{loginError && <p role="alert" className="mt-3 text-sm font-medium text-red-700">{loginError}</p>}<button className="mt-5 min-h-12 w-full rounded-full bg-teal px-5 text-base font-semibold text-white hover:bg-teal-dark">Log in</button></form>;
 
   return <div className="space-y-8">
+    <div className="flex justify-end"><button type="button" onClick={logout} className="inline-flex min-h-12 items-center rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition-colors hover:border-teal hover:text-teal">Log out</button></div>
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft sm:p-7"><SectionTitle title="Doctor Profile" href="/" link="See on Home page" /><form key={profileSettings ? "saved-profile" : "default-profile"} onSubmit={(event) => saveDoctorProfile(event, editableProfile)} className="space-y-4">
       <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <div>
