@@ -16,6 +16,12 @@ A responsive dentist portfolio website with a treatment catalogue, dental learni
 - PWA offline support — Home, Treatments and Learning Centre list pages work offline
 - Fully responsive — checked on mobile (320–430px), tablet (768px) and desktop, in plain English throughout
 
+## Architecture
+
+![System Architecture](docs/architecture.svg)
+
+Patient views the site, the Next.js frontend reads sample data from `data/doctor.ts` and overrides it with local edits from Dexie/IndexedDB. The doctor logs in at `/admin` and edits content, photos, videos and records — saved in this browser only. Cloud (Google Drive / Supabase) is planned as Phase D, not built yet.
+
 ## Tech stack
 
 - Next.js App Router and TypeScript
