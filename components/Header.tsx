@@ -27,7 +27,7 @@ export function Header({ brandName = doctor.name }: { brandName?: string } = {})
                 key={item.label}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative shrink-0 whitespace-nowrap py-1 transition-colors hover:text-teal ${isActive ? "font-semibold text-teal after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-[#C9A86A] after:content-['']" : "text-slate-600"}`}
+                className={`relative shrink-0 whitespace-nowrap border-b-2 py-1 transition-colors hover:text-teal ${isActive ? "border-[#C9A86A] font-semibold text-teal" : "border-transparent text-slate-600"}`}
               >
                 {item.label}
               </a>
