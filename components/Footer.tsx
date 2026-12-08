@@ -6,6 +6,8 @@ import { db } from "@/lib/db";
 
 export function Footer() {
   const profile = useLiveQuery(() => db.profileSettings.get("profile"), [], null);
+  const phone = profile?.phone ?? doctor.phone;
+  const whatsapp = profile?.whatsapp ?? doctor.whatsapp;
   return (
     <footer className="bg-[#123F3C] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-3 lg:px-10">
@@ -27,8 +29,8 @@ export function Footer() {
             <p>{doctor.clinicAddress}</p>
             <p>{profile?.timings ?? doctor.timings}</p>
             <p>Consultation fee: ₹{profile?.consultationFee ?? doctor.consultationFee}</p>
-            <a href={`tel:${(profile?.phone ?? doctor.phone).replaceAll(" ", "")}`} className="block hover:text-white">{profile?.phone ?? doctor.phone}</a>
-            <a href={`https://wa.me/${profile?.whatsapp ?? doctor.whatsapp}`} className="block hover:text-white">WhatsApp contact</a>
+            <a href={`tel:${phone.replaceAll(" ", "")}`} className="block transition-colors hover:text-white">{phone}</a>
+            <a href={`https://wa.me/${whatsapp}`} className="block transition-colors hover:text-white">WhatsApp contact</a>
             <p className="pt-2 text-xs text-white/55">Contact details are stored locally in this browser for now.</p>
           </div>
         </div>
