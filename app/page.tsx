@@ -19,15 +19,21 @@ export default function Home() {
     <>
       <Header brandName={doctor.name} />
       <main>
-        <section className="bg-[#F7FAF9]">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:px-10 lg:py-24">
-            <div>
-              <p className="text-sm font-semibold tracking-wide text-teal">Dentist · {doctor.qualifications}</p>
-              <h1 className="mt-5 max-w-xl font-display text-4xl leading-[1.12] text-teal-dark sm:text-5xl lg:text-[3.6rem]">{doctor.name}</h1>
-              <p className="mt-4 text-lg font-medium text-ink">{doctor.qualifications}</p>
-              <HomeDoctorProfile />
+        <section className="overflow-hidden bg-white">
+          <div className="mx-auto grid min-w-0 max-w-7xl grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_.92fr] lg:gap-20 lg:px-10 lg:py-20">
+            <div className="min-w-0 max-w-xl lg:py-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">Dentist · {doctor.qualifications}</p>
+              <div className="mt-5 h-px w-14 bg-[#C9A86A]" aria-hidden="true" />
+              <h1 className="mt-6 max-w-lg font-display text-[2.65rem] font-medium leading-[1.08] tracking-[-0.035em] text-teal-dark sm:text-6xl lg:text-[4.25rem]">{doctor.name}</h1>
+              <p className="mt-5 text-base font-semibold tracking-wide text-ink sm:text-lg">{doctor.qualifications}</p>
+              <div className="hero-specializations mt-3 [&_span]:transition-colors [&_span]:duration-200 [&_span:hover]:border-teal [&_span:hover]:bg-[#E8F2F0]">
+                <HomeDoctorProfile />
+              </div>
             </div>
-            <DoctorCard className="min-h-[300px] sm:min-h-[430px]" />
+            <div className="relative mx-auto min-w-0 w-full max-w-[34rem] lg:ml-auto">
+              <div className="absolute -right-3 -top-3 h-full w-full rounded-2xl border border-[#C9A86A]/60 sm:-right-4 sm:-top-4" aria-hidden="true" />
+              <DoctorCard className="hero-portrait relative min-h-[300px] min-w-0 w-full sm:min-h-[430px] [&>img]:[object-position:50%_25%]" />
+            </div>
           </div>
         </section>
 
