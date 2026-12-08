@@ -23,10 +23,12 @@ export function HomeInnovations() {
   return <>
     <p className="mt-2 text-sm text-muted">Local storage only for now.</p>
     <div className="mt-9 grid min-w-0 gap-x-12 gap-y-8 md:grid-cols-2 md:gap-y-10">
-      {visibleInnovations.map((item, index) => <article key={item.title} className={index === 0 ? "min-w-0 border-t-2 border-teal pt-5 transition-colors hover:border-[#C9A86A] md:row-span-2 md:border-l-2 md:border-t-0 md:pl-8 md:pt-1" : "min-w-0 border-t border-slate-200 pt-5 transition-colors hover:border-[#C9A86A] md:col-start-2"}>
-        <p className="font-display text-sm text-[#C9A86A]" aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
-        <h3 className={index === 0 ? "mt-3 max-w-lg font-display text-2xl leading-tight text-teal-dark sm:text-3xl" : "mt-2 font-display text-xl leading-tight text-teal-dark"}>{item.title}</h3>
-        <p className={index === 0 ? "mt-4 max-w-xl leading-7 text-muted" : "mt-3 max-w-xl text-sm leading-6 text-muted"}>{item.description}</p>
+      {visibleInnovations.map((item, index) => <article key={item.title} className={index === 0 ? "min-w-0 border-t-2 border-teal pt-5 transition-colors hover:border-[#C9A86A] md:row-span-2 md:border-t-0 md:pt-1" : "min-w-0 border-t border-slate-200 pt-5 transition-colors hover:border-[#C9A86A] md:col-start-2"}>
+        <div className={index === 0 ? "md:border-l-2 md:border-teal md:pl-8" : ""}>
+          <p className="font-display text-sm text-[#C9A86A]" aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
+          <h3 className={index === 0 ? "mt-3 max-w-lg font-display text-2xl leading-tight text-teal-dark sm:text-3xl" : "mt-2 font-display text-xl leading-tight text-teal-dark"}>{item.title}</h3>
+          <p className={index === 0 ? "mt-4 max-w-xl leading-7 text-muted" : "mt-3 max-w-xl text-sm leading-6 text-muted"}>{item.description}</p>
+        </div>
       </article>)}
     </div>
   </>;
@@ -49,13 +51,13 @@ export function HomeTestimonials() {
   return <>
     <p className="mt-2 text-sm text-muted">Local storage only for now.</p>
     <div className="mt-9 grid min-w-0 gap-10 md:grid-cols-[1.15fr_.85fr] md:gap-14">
-      {visibleTestimonials.map((testimonial, index) => <figure key={testimonial.id} className={index === 1 ? "min-w-0 border-t border-[#C9A86A]/70 pt-6 transition-colors hover:border-teal md:mt-16" : "min-w-0 border-t border-teal/30 pt-6 transition-colors hover:border-teal"}>
+      {visibleTestimonials.map((testimonial, index) => <figure key={testimonial.id} className="flex min-w-0 flex-col border-t border-teal/30 pt-6 transition-colors hover:border-teal">
         <div className="flex gap-1 text-gold" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, i) => <span key={i} aria-hidden="true">★</span>)}</div>
         <div className="mt-3 flex min-w-0 items-start gap-3 sm:gap-4">
           <span className="shrink-0 font-display text-6xl leading-[0.8] text-[#C9A86A] sm:text-7xl" aria-hidden="true">“</span>
           <blockquote className={index === 0 ? "min-w-0 font-display text-xl leading-8 text-ink sm:text-2xl sm:leading-9" : "min-w-0 font-display text-lg leading-7 text-ink sm:text-xl sm:leading-8"}>{testimonial.text}”</blockquote>
         </div>
-        <figcaption className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-4 text-sm font-semibold text-slate-600">{testimonial.patientName}{testimonial.isSample ? <span className="rounded-full bg-[#F4EEDF] px-2 py-1 text-xs font-semibold text-[#80652E]">Sample</span> : null}</figcaption>
+        <figcaption className="mt-auto flex flex-wrap items-center gap-2 border-t border-slate-200 pt-4 text-sm font-semibold text-slate-600">{testimonial.patientName}{testimonial.isSample ? <span className="rounded-full bg-[#F4EEDF] px-2 py-1 text-xs font-semibold text-[#80652E]">Sample</span> : null}</figcaption>
       </figure>)}
     </div>
   </>;
