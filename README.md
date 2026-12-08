@@ -1,6 +1,20 @@
-﻿# Smile Care Dental Clinic Portfolio
+# Smile Care Dental Clinic Portfolio — Freelance Client Project
 
-A responsive dentist portfolio website with a treatment catalogue, dental learning guides, a local media gallery, and a browser-only admin page. Doctor content is sample data until real clinic details are supplied.
+A responsive dentist portfolio website with a treatment catalogue, dental learning guides, a local media gallery, camera capture, patient records, and a browser-only admin page. Built as a freelance client project with Next.js, TypeScript and Tailwind CSS. Doctor content is sample data until real clinic details are supplied.
+
+## Features
+
+- Doctor profile — photo, qualifications (BDS, MDS), experience, specializations
+- Treatments — 4 treatments with details and video guides
+- Patient Learning Centre — 5 guides (brushing, braces care, post-root-canal care, kids' dental hygiene, foods and dental health) with videos
+- Media gallery — photos and videos, add/delete from Admin
+- Camera capture — doctor-only photo/video capture, saved to the gallery
+- Patient records — local record form, list, search and delete
+- Admin panel — the doctor can edit his photo, introduction, experience, specializations, treatments, learning guides, testimonials, awards, innovation cards, social links and contact details. Login persists across reloads, with a Log out button.
+- Mobile menu — hamburger menu on mobile with all 5 links, 44px tap targets
+- Hero contact — Call and WhatsApp buttons on the home page
+- PWA offline support — Home, Treatments and Learning Centre list pages work offline
+- Fully responsive — checked on mobile (320–430px), tablet (768px) and desktop, in plain English throughout
 
 ## Tech stack
 
@@ -8,6 +22,7 @@ A responsive dentist portfolio website with a treatment catalogue, dental learni
 - Tailwind CSS
 - Dexie with browser IndexedDB for local media
 - PWA manifest and service worker for offline list pages
+- YouTube embeds for treatment and learning videos
 
 ## Run locally
 
@@ -29,6 +44,7 @@ Open `/admin` directly. The temporary password is `admin123` (**TEMP — change 
 - Add a photo by choosing an image, reviewing its preview, then saving.
 - Add a video by entering a title and YouTube link.
 - Delete an item from the existing media list.
+- Edit any testimonial, award, innovation card or media item from Admin.
 
 Photos are stored locally in this browser's IndexedDB. They are not uploaded or shared between devices. Videos are YouTube links only and require internet. The gallery reads from the same local browser database.
 
