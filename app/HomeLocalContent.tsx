@@ -11,8 +11,8 @@ export function HomeTreatments() {
   const visibleTreatments = [...defaultTreatments.map((item) => savedBySlug.get(item.slug) ?? item), ...treatments.filter((item) => !defaultTreatments.some((fallback) => fallback.slug === item.slug))];
   return <>
     <p className="mt-2 text-sm text-muted">Local storage only for now.</p>
-    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {visibleTreatments.map((treatment) => <TreatmentCard key={treatment.slug} {...treatment} />)}
+    <div className="mt-8 border-t border-slate-200 bg-white">
+      {visibleTreatments.map((treatment, index) => <TreatmentCard key={treatment.slug} index={index} {...treatment} />)}
     </div>
   </>;
 }
