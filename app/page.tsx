@@ -20,7 +20,7 @@ export default function Home() {
       <Header brandName={doctor.name} />
       <main>
         <section className="overflow-hidden bg-white">
-          <div className="mx-auto grid min-w-0 max-w-7xl grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_.92fr] lg:gap-20 lg:px-10 lg:py-20">
+          <div className="mx-auto grid min-w-0 max-w-7xl grid-cols-1 items-center gap-10 px-5 pt-12 pb-4 sm:px-8 sm:pt-16 sm:pb-6 lg:grid-cols-[1fr_.92fr] lg:gap-20 lg:px-10 lg:pt-20 lg:pb-8">
             <div className="min-w-0 max-w-xl lg:py-8">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">Dentist · {doctor.qualifications}</p>
               <div className="mt-5 h-px w-14 bg-[#C9A86A]" aria-hidden="true" />
@@ -31,8 +31,7 @@ export default function Home() {
               </div>
             </div>
             <div className="relative mx-auto min-w-0 w-full max-w-[34rem] lg:ml-auto">
-              <div className="absolute -right-3 -top-3 h-full w-full rounded-2xl border border-[#C9A86A]/60 sm:-right-4 sm:-top-4" aria-hidden="true" />
-              <DoctorCard className="hero-portrait relative min-h-[300px] min-w-0 w-full sm:min-h-[430px] [&>img]:[object-position:50%_25%]" />
+              <DoctorCard className="hero-portrait relative min-h-[300px] min-w-0 w-full [&_figcaption]:mt-4 sm:min-h-[430px] [&>img]:[object-position:50%_25%]" />
             </div>
           </div>
         </section>
