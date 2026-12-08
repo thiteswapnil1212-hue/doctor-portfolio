@@ -23,13 +23,16 @@ export default async function LearningGuidePage({ params }: GuidePageProps) {
             <p className="mt-4 max-w-2xl text-lg leading-7 text-muted">{guide.summary}</p>
           </div>
         </section>
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
+        <article className="mx-auto grid min-w-0 max-w-7xl gap-12 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.05fr_.95fr] lg:items-start lg:gap-16 lg:px-10">
           <LearningGuideVideo slug={slug} />
-          <section>
+          <section className="min-w-0">
             <h2 className="font-display text-2xl text-ink">Guide steps</h2>
-            <ol className="mt-5 space-y-3">{guide.steps.map((step, index) => <li key={step} className="flex min-w-0 gap-4 rounded-2xl border border-slate-200 p-4"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E8F2F0] text-sm font-semibold text-teal">{index + 1}</span><span className="min-w-0 pt-1 leading-6 text-slate-600">{step}</span></li>)}</ol>
+            <ol className="mt-5 divide-y divide-slate-200 border-y border-slate-200">{guide.steps.map((step, index) => <li key={step} className="grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] gap-3 py-5 first:pt-4 last:pb-4">
+              <span className="font-display text-lg text-[#C9A86A]" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <span className="min-w-0 leading-7 text-slate-600">{step}</span>
+            </li>)}</ol>
           </section>
-        </div>
+        </article>
       </main>
       <Footer />
     </>
