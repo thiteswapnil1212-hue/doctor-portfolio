@@ -8,7 +8,6 @@ const navItems = [
   { label: "Treatments", href: "/treatments" },
   { label: "Learning Centre", href: "/learning-centre" },
   { label: "Media", href: "/media" },
-  { label: "Camera", href: "/camera" },
   { label: "Records", href: "/records" },
 ];
 
@@ -21,16 +20,19 @@ export function Header({ brandName = doctor.name }: { brandName?: string } = {})
           {brandName}
         </a>
         <nav aria-label="Main navigation" className="order-3 flex w-full items-center gap-5 overflow-x-auto pb-1 text-sm text-slate-600 sm:order-none sm:w-auto sm:gap-6 sm:pb-0">
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              aria-current={pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`)) ? "page" : undefined}
-              className={`relative shrink-0 whitespace-nowrap py-1 transition-colors hover:text-teal ${pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`)) ? "font-semibold text-teal after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-[#C9A86A] after:content-['']" : "text-slate-600"}`}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`relative shrink-0 whitespace-nowrap py-1 transition-colors hover:text-teal ${isActive ? "font-semibold text-teal after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-[#C9A86A] after:content-['']" : "text-slate-600"}`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
       </div>
     </header>
