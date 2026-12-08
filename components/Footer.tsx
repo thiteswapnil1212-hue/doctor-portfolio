@@ -17,10 +17,10 @@ export function Footer() {
         <div>
           <h2 className="text-sm font-semibold">Quick links</h2>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/75">
-            <a href="/" className="hover:text-white">Home</a>
-            <a href="/treatments" className="hover:text-white">Treatments</a>
-            <a href="/learning-centre" className="hover:text-white">Learning Centre</a>
-            <a href="/media" className="hover:text-white">Media</a>
+            <a href="/" className="flex min-h-11 items-center hover:text-white md:min-h-0">Home</a>
+            <a href="/treatments" className="flex min-h-11 items-center hover:text-white md:min-h-0">Treatments</a>
+            <a href="/learning-centre" className="flex min-h-11 items-center hover:text-white md:min-h-0">Learning Centre</a>
+            <a href="/media" className="flex min-h-11 items-center hover:text-white md:min-h-0">Media</a>
           </div>
         </div>
         <div>
@@ -29,8 +29,8 @@ export function Footer() {
             <p>{doctor.clinicAddress}</p>
             <p>{profile?.timings ?? doctor.timings}</p>
             <p>Consultation fee: ₹{profile?.consultationFee ?? doctor.consultationFee}</p>
-            <a href={`tel:${phone.replaceAll(" ", "")}`} className="block transition-colors hover:text-white">{phone}</a>
-            <a href={`https://wa.me/${whatsapp}`} className="block transition-colors hover:text-white">WhatsApp contact</a>
+            <a href={`tel:${phone.replaceAll(" ", "")}`} className="flex min-h-11 w-fit items-center transition-colors hover:text-white md:min-h-0">{phone}</a>
+            <a href={`https://wa.me/${whatsapp}`} className="flex min-h-11 w-fit items-center transition-colors hover:text-white md:min-h-0">WhatsApp contact</a>
             <p className="pt-2 text-xs text-white/55">Contact details are stored locally in this browser for now.</p>
           </div>
         </div>
