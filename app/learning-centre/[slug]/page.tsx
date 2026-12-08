@@ -16,14 +16,14 @@ export default async function LearningGuidePage({ params }: GuidePageProps) {
       <Header />
       <main>
         <section className="bg-[#F7FAF9]">
-          <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
+          <div className="mx-auto max-w-7xl px-5 pt-12 pb-6 sm:px-8 sm:pt-16 sm:pb-8 lg:px-10">
             <a href="/learning-centre" className="text-sm font-semibold text-teal hover:text-teal-dark">← All guides</a>
             <p className="mt-7 text-xs font-semibold uppercase tracking-[0.2em] text-teal">{guide.category}</p>
             <h1 className="mt-3 max-w-3xl font-display text-4xl text-teal-dark sm:text-5xl">{guide.title}</h1>
             <p className="mt-4 max-w-2xl text-lg leading-7 text-muted">{guide.summary}</p>
           </div>
         </section>
-        <article className="mx-auto grid min-w-0 max-w-7xl gap-12 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.05fr_.95fr] lg:items-start lg:gap-16 lg:px-10">
+        <article className="mx-auto grid min-w-0 max-w-7xl gap-12 px-5 pt-6 pb-12 sm:px-8 sm:pt-8 sm:pb-16 lg:grid-cols-[1.05fr_.95fr] lg:items-start lg:gap-16 lg:px-10">
           <LearningGuideVideo slug={slug} />
           <section className="min-w-0">
             <h2 className="font-display text-2xl text-ink">Guide steps</h2>
