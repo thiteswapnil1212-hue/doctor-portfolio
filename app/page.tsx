@@ -76,9 +76,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-          <SectionHeading eyebrow="Patient experiences" title="A little reassurance goes a long way." description="Shared feedback from patients." />
-          <HomeTestimonials />
+        <section className="bg-[#F7FAF9]">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+            <SectionHeading eyebrow="Patient experiences" title="A little reassurance goes a long way." description="Shared feedback from patients." />
+            <HomeTestimonials />
+          </div>
         </section>
 
         <section id="clinic" className="bg-[#F7FAF9]">
