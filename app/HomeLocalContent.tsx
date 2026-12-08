@@ -88,12 +88,15 @@ export function HomeExperience() {
 
 export function HomeContactInfo() {
   const profile = useLiveQuery(() => db.profileSettings.get("profile"), [], null);
-  return <>
-    <p className="mt-2 text-sm text-muted">{doctor.clinicAddress} · {profile?.timings ?? doctor.timings}</p>
-    <p className="mt-1 text-sm text-muted">Consultation fee: ₹{profile?.consultationFee ?? doctor.consultationFee}</p>
-    <p className="mt-1 text-sm text-muted">Phone: {profile?.phone ?? doctor.phone}</p>
-    <p className="mt-2 text-xs text-muted">Contact details are stored locally in this browser for now.</p>
-  </>;
+  const phone = profile?.phone ?? doctor.phone;
+  const whatsapp = profile?.whatsapp ?? doctor.whatsapp;
+  return <div className="mt-3 grid min-w-0 gap-x-6 gap-y-1 text-sm sm:grid-cols-2 lg:mt-0 lg:max-w-3xl lg:grid-cols-2">
+    <p className="min-w-0 leading-6 text-muted">{doctor.clinicAddress} · {profile?.timings ?? doctor.timings}</p>
+    <p className="leading-6 text-muted">Consultation fee: ₹{profile?.consultationFee ?? doctor.consultationFee}</p>
+    <a href={`tel:${phone.replaceAll(" ", "")}`} className="break-words leading-6 text-muted transition-colors hover:text-teal">Phone: {phone}</a>
+    <a href={`https://wa.me/${whatsapp}`} className="leading-6 font-medium text-teal transition-colors hover:text-teal-dark">WhatsApp contact</a>
+    <p className="pt-1 text-xs text-muted sm:col-span-2">Contact details are stored locally in this browser for now.</p>
+  </div>;
 }
 
 export function HomeSocialLinks() {
