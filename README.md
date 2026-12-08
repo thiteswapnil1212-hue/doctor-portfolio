@@ -5,12 +5,12 @@ A responsive dentist portfolio website with a treatment catalogue, dental learni
 ## Features
 
 - Doctor profile — photo, qualifications (BDS, MDS), experience, specializations
-- Treatments — 4 treatments with details and video guides
+- Treatments — 4 treatments with details (video link can be added from Admin)
 - Patient Learning Centre — 5 guides (brushing, braces care, post-root-canal care, kids' dental hygiene, foods and dental health) with videos
 - Media gallery — photos and videos, add/delete from Admin
 - Camera capture — doctor-only photo/video capture, saved to the gallery
 - Patient records — local record form, list, search and delete
-- Admin panel — the doctor can edit his photo, introduction, experience, specializations, treatments, learning guides, testimonials, awards, innovation cards, social links and contact details. Login persists across reloads, with a Log out button.
+- Admin panel — the doctor can edit his photo, introduction, experience, specializations, treatment video links, learning guide video links, testimonials, awards, innovation cards, social links and contact details. Login persists across reloads, with a Log out button.
 - Mobile menu — hamburger menu on mobile with all 5 links, 44px tap targets
 - Hero contact — Call and WhatsApp buttons on the home page
 - PWA offline support — Home, Treatments and Learning Centre list pages work offline
