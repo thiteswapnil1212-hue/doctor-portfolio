@@ -93,8 +93,8 @@ export function HomeContactInfo() {
   return <div className="mt-3 grid min-w-0 gap-x-6 gap-y-1 text-sm sm:grid-cols-2 lg:mt-0 lg:max-w-3xl lg:grid-cols-2">
     <p className="min-w-0 leading-6 text-muted">{doctor.clinicAddress} · {profile?.timings ?? doctor.timings}</p>
     <p className="leading-6 text-muted">Consultation fee: ₹{profile?.consultationFee ?? doctor.consultationFee}</p>
-    <a href={`tel:${phone.replaceAll(" ", "")}`} className="break-words leading-6 text-muted transition-colors hover:text-teal">Phone: {phone}</a>
-    <a href={`https://wa.me/${whatsapp}`} className="leading-6 font-medium text-teal transition-colors hover:text-teal-dark">WhatsApp contact</a>
+    <a href={`tel:${phone.replaceAll(" ", "")}`} className="inline-flex min-h-11 items-center break-words leading-6 text-muted transition-colors hover:text-teal md:min-h-0">Phone: {phone}</a>
+    <a href={`https://wa.me/${whatsapp}`} className="inline-flex min-h-11 items-center leading-6 font-medium text-teal transition-colors hover:text-teal-dark md:min-h-0">WhatsApp contact</a>
     <p className="pt-1 text-xs text-muted sm:col-span-2">Contact details are stored locally in this browser for now.</p>
   </div>;
 }
