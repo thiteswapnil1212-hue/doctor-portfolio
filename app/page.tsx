@@ -84,9 +84,10 @@ export default function Home() {
         </section>
 
         <section id="clinic" className="bg-[#F7FAF9]">
-          <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
-            <div className="flex flex-col gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
-              <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">Contact</p><h2 className="mt-2 font-display text-2xl text-ink">{doctor.clinicName}</h2><HomeContactInfo /></div>
+          <div className="mx-auto max-w-7xl px-5 py-7 sm:px-8 sm:py-8 lg:px-10">
+            <div className="border-t border-slate-200 pt-5 sm:flex sm:items-start sm:justify-between sm:gap-10">
+              <div className="shrink-0"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">Contact</p><h2 className="mt-2 font-display text-xl text-ink">{doctor.clinicName}</h2></div>
+              <HomeContactInfo />
             </div>
           </div>
         </section>
