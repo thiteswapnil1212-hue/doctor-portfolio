@@ -29,6 +29,10 @@ export default function Home() {
               <div className="hero-specializations mt-3 [&_span]:transition-colors [&_span]:duration-200 [&_span:hover]:border-teal [&_span:hover]:bg-[#E8F2F0]">
                 <HomeDoctorProfile />
               </div>
+              <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
+                <a href={`tel:${doctor.phone.replaceAll(" ", "")}`} className="flex min-h-12 w-full items-center justify-center rounded-full bg-teal px-5 text-sm font-semibold text-white transition-colors hover:bg-teal-dark">Call</a>
+                <a href={`https://wa.me/${doctor.whatsapp}`} className="flex min-h-12 w-full items-center justify-center rounded-full border border-teal/30 px-5 text-sm font-semibold text-teal transition-colors hover:border-teal">WhatsApp</a>
+              </div>
             </div>
             <div className="relative mx-auto min-w-0 w-full max-w-[34rem] lg:ml-auto">
               <DoctorCard className="hero-portrait relative min-h-[300px] min-w-0 w-full [&_figcaption]:mt-4 sm:min-h-[430px] [&>img]:[object-position:50%_25%]" />
